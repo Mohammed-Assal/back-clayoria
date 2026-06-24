@@ -8,7 +8,8 @@ const {
   getlastBlogsCtrl,
   getSingleBlogCtrl,
   getblogsitemapCtrl,
-  updateblogCTRL
+  updateblogCTRL,
+  createAIBlogCtrl
 } = require("../controllers/blogcontroller");
 const { verifyToken } = require("../middlewares/authMiddleware");
 const router = express.Router();
@@ -24,7 +25,15 @@ router.get("/getallblogs", getallBlogsCtrl);
 router.get("/:slug", getSingleBlogCtrl);
 
 router.use(verifyToken);
-// F l-fichier dyal routes (mthln: blogRoutes.js)
+router.post(
+  "/createaiblog",
+  upload.fields([
+    { name: "featuredImage", maxCount: 1 },
+    { name: "galleryImages", maxCount: 10 },
+  ]),
+  createAIBlogCtrl
+);
+
 router.put("/updateblog/:id", updateblogCTRL);
 router.post(
   "/AddBlog", 

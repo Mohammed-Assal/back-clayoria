@@ -4,7 +4,7 @@ const connectDB = require("./config/config");
 const app = express();
 const cors = require("cors");
 
-const allowedOrigins = ["http://localhost:3000"];
+const allowedOrigins = ["http://localhost:3000","https://clayoria.vercel.app","https://www.clayoria.com","https://clayoria.com"];
 //
 const corsOptions = {
   origin: function (origin, callback) {
